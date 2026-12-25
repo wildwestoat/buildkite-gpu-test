@@ -1,0 +1,17 @@
+steps:
+  - label: "1. Agent works"
+    command: "hostname && id && git log -1 --oneline"
+    agents: { queue: "gpu-dev" }
+
+  - wait
+
+  - label: "2. GPU visible"
+    command: "ls -l /dev/kfd /dev/dri"
+    agents: { queue: "gpu-dev" }
+
+  - wait
+
+  - label: "3. vLLM works"
+    command: "bash .buildkite/scripts/gpu-smoke.sh"
+    agents: { queue: "gpu-dev" }
+    timeout_in_minutes: 30
